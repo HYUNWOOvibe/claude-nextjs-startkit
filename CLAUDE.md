@@ -32,8 +32,13 @@ npm run build
 # 프로덕션 서버 실행
 npm start
 
-# ESLint 검사
-npm run lint
+# ESLint 검사 및 자동 수정
+npm run lint                  # 모든 파일 검사
+npm run lint -- src/         # 특정 디렉토리 검사
+npm run lint -- --fix        # 자동 수정 가능한 오류 수정
+
+# TypeScript 타입 검사 (개발 중)
+npx tsc --noEmit           # 타입만 검사 (빌드 없음)
 ```
 
 ## 프로젝트 구조
@@ -82,6 +87,24 @@ src/
 - `tsconfig.json`에 경로 별칭 설정: `@/*` → `src/*`
 - Strict mode 활성화 (타입 안정성)
 
+## 개발 워크플로우
+
+### 일반적인 작업 순서
+1. 기능/컴포넌트 작성
+2. `npm run dev`로 개발 서버에서 테스트
+3. `npm run lint -- --fix` 로 스타일 자동 정정
+4. `npx tsc --noEmit`로 타입 오류 확인
+5. `npm run build`로 프로덕션 빌드 검증
+6. 변경사항 커밋 (한국어 메시지 사용)
+
+### 경로 별칭 (@/) 사용
+- `tsconfig.json`에 설정됨: `@/* → src/*`
+- 항상 상대 경로 대신 절대 경로 사용 예시:
+  ```tsx
+  import { Button } from "@/components/ui/button";
+  import { Container } from "@/components/layout/container";
+  ```
+
 ## 코딩 가이드
 
 ### 컴포넌트 작성
@@ -99,23 +122,104 @@ src/
 - "light", "dark", "system" 값 지원
 - localStorage에 자동 저장
 
+### 반응형 디자인
+모바일 우선 설계 원칙. Tailwind의 기본 breakpoints:
+- `sm`: 640px (기본 위에 작은 화면)
+- `md`: 768px (태블릿, 사용 예: `hidden md:flex`)
+- `lg`: 1024px (데스크톱)
+- `xl`: 1280px (큰 화면)
+
+예시:
+```tsx
+{/* 모바일에서는 숨김, md 이상에서 표시 */}
+<nav className="hidden md:flex gap-6">...</nav>
+
+{/* 모바일에서는 한 열, md 이상에서 그리드 */}
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">...</div>
+```
+
 ## ESLint 설정
 - `eslint.config.mjs`에 설정
 - Next.js 기본 설정 적용
 - 명령어: `npm run lint`
+
+## Git 커밋 규칙
+한국어 메시지 사용. 권장 형식:
+```
+<type>: <subject>
+
+<body (선택사항)>
+```
+
+**Type 예시:**
+- `feat:` - 새로운 기능 추가
+- `fix:` - 버그 수정
+- `refactor:` - 코드 리팩토링
+- `style:` - 스타일/CSS 변경
+- `docs:` - 문서 추가/수정
+- `config:` - 설정 파일 변경
+
+예시:
+```
+feat: 로그인 폼 컴포넌트 추가
+
+- React Hook Form과 Zod로 검증 구현
+- 에러 메시지 표시 기능 추가
+```
+
+## UI 컴포넌트 추가
+
+shadcn 또는 Radix UI 컴포넌트가 필요하면:
+
+```bash
+npx shadcn@latest add button    # 특정 컴포넌트 추가
+npx shadcn@latest add          # 인터랙티브 설치
+```
+
+추가된 컴포넌트는 `src/components/ui/`에 저장되며, 자유롭게 수정 가능합니다.
 
 ## 알려진 패턴
 
 ### Header 레이아웃
 - 모바일: 햄버거 메뉴 (md 이하에서만 표시)
 - 데스크톱: Grid 3-column 레이아웃으로 중앙 정렬 (로고 | 네비게이션 | 테마토글)
+- 구현 파일: `src/components/layout/header.tsx` (23줄의 `grid grid-cols-3`)
 
 ### 페이지 구조
 - `Container` 컴포넌트로 max-width 제한
 - `Header` + 콘텐츠 + `Footer` 조합
+
+## 성능 최적화
+
+### Server Components 우선
+- 모든 컴포넌트는 기본적으로 Server Component
+- `"use client"`는 인터렉션이 필요할 때만 추가
+- 예: 폼, 상태 관리, 브라우저 API 사용
+
+### 이미지 최적화
+```tsx
+import Image from "next/image";
+
+<Image
+  src="/image.png"
+  alt="설명"
+  width={100}
+  height={100}
+/>
+```
+
+### Dynamic Import (큰 컴포넌트)
+```tsx
+import dynamic from "next/dynamic";
+
+const HeavyComponent = dynamic(() => import("@/components/heavy"), {
+  loading: () => <div>로딩...</div>,
+});
+```
 
 ## 개발 팁
 
 - 타입 안정성 유지: TypeScript strict mode에서 모든 타입 명시
 - 컴포넌트 재사용: UI 컴포넌트는 가능한 한 범용적으로 작성
 - 성능: Server Components 활용으로 불필요한 클라이언트 번들 최소화
+- 레이아웃: 복잡한 레이아웃은 CSS Grid 또는 Flex 조합으로 구성
