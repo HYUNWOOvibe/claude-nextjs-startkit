@@ -85,13 +85,13 @@ export default function Home() {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feature, idx) => {
+              {features.map((feature) => {
                 const Icon = feature.icon;
                 return (
-                  <Card key={idx} className="border-border">
+                  <Card key={feature.title} className="border-border">
                     <CardHeader>
                       <div className="mb-2">
-                        <Icon className="h-6 w-6 text-primary" />
+                        <Icon aria-hidden="true" className="h-6 w-6 text-primary" />
                       </div>
                       <CardTitle className="text-lg">{feature.title}</CardTitle>
                     </CardHeader>

@@ -151,7 +151,7 @@ export default function ComponentsPage() {
               <Card>
                 <CardContent className="pt-6 space-y-4">
                   <Alert>
-                    <Info className="h-4 w-4" />
+                    <Info aria-hidden="true" className="h-4 w-4" />
                     <AlertTitle>정보</AlertTitle>
                     <AlertDescription>
                       이것은 정보 알림 메시지입니다.
@@ -159,7 +159,7 @@ export default function ComponentsPage() {
                   </Alert>
 
                   <Alert variant="default">
-                    <CheckCircle className="h-4 w-4" />
+                    <CheckCircle aria-hidden="true" className="h-4 w-4" />
                     <AlertTitle>성공</AlertTitle>
                     <AlertDescription>
                       작업이 성공적으로 완료되었습니다.
@@ -167,7 +167,7 @@ export default function ComponentsPage() {
                   </Alert>
 
                   <Alert variant="destructive">
-                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTriangle aria-hidden="true" className="h-4 w-4" />
                     <AlertTitle>경고</AlertTitle>
                     <AlertDescription>
                       주의가 필요한 경고 메시지입니다.
@@ -278,7 +278,7 @@ export default function ComponentsPage() {
               <h2 className="text-2xl font-bold">카드</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[1, 2, 3].map((i) => (
-                  <Card key={i}>
+                  <Card key={`card-${i}`}>
                     <CardHeader>
                       <CardTitle>카드 {i}</CardTitle>
                       <CardDescription>카드 설명 텍스트</CardDescription>

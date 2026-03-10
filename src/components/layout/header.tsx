@@ -10,8 +10,8 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 const navLinks = [
   { href: "/", label: "홈" },
   { href: "/components", label: "컴포넌트" },
-  { href: "#features", label: "기능" },
-  { href: "#pricing", label: "요금" },
+  { href: "/#features", label: "기능" },
+  { href: "/#pricing", label: "요금" },
 ];
 
 export function Header() {

@@ -23,6 +23,7 @@ export function Footer() {
             <h4 className="font-semibold mb-3 text-sm">링크</h4>
             <ul className="space-y-2 text-sm">
               <li>
+                {/* TODO: 실제 문서 URL로 교체 필요 */}
                 <Link
                   href="#"
                   className="text-muted-foreground hover:text-foreground transition-colors"
@@ -31,6 +32,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                {/* TODO: 실제 GitHub 저장소 URL로 교체 필요 */}
                 <Link
                   href="#"
                   className="text-muted-foreground hover:text-foreground transition-colors"
@@ -39,6 +41,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                {/* TODO: 실제 이슈 페이지 URL로 교체 필요 */}
                 <Link
                   href="#"
                   className="text-muted-foreground hover:text-foreground transition-colors"
@@ -53,27 +56,31 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-3 text-sm">팔로우</h4>
             <div className="flex gap-4">
-              <Link
+              <a
                 href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="GitHub"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 <Github className="h-5 w-5" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Twitter"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 <Twitter className="h-5 w-5" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="mailto:hello@example.com"
                 aria-label="Email"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 <Mail className="h-5 w-5" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
