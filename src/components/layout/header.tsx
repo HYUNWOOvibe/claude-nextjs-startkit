@@ -20,7 +20,7 @@ export function Header() {
   return (
     <header className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <Container>
-        <div className="flex h-16 items-center justify-between">
+        <div className="grid h-16 grid-cols-3 items-center">
           {/* 로고 */}
           <Link href="/" className="flex items-center gap-2 font-bold text-lg">
             <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground">
@@ -30,7 +30,7 @@ export function Header() {
           </Link>
 
           {/* 데스크톱 네비게이션 */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-6 justify-self-center">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -43,7 +43,7 @@ export function Header() {
           </nav>
 
           {/* 테마 토글 + 모바일 메뉴 버튼 */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-self-end">
             <ThemeToggle />
             <Button
               variant="ghost"
