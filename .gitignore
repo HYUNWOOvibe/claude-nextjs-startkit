@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code
+.claude/agent-memory/
+console-all.txt
+console-errors.txt
+console-warnings.txt
+nul
