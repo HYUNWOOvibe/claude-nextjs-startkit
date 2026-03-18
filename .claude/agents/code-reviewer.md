@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: "Use this agent when a logical chunk of code has been implemented and needs professional review. This agent should be called automatically after code implementation is complete to ensure quality, adherence to project standards, and best practices.\\n\\n<example>\\nContext: User is implementing a new React component for a form.\\nuser: \"Create a login form component with email and password validation using React Hook Form and Zod\"\\nassistant: \"I'll create a login form component following the project standards...\"\\n<code implementation>\\nassistant: \"Now let me use the code-reviewer agent to review the implementation for quality and standards compliance.\"\\n<function call to code-reviewer agent with the implemented code>\\n</example>\\n\\n<example>\\nContext: User is adding a new utility function.\\nuser: \"Add a helper function to format Korean date strings\"\\nassistant: \"Here's the utility function...\"\\n<function implementation>\\nassistant: \"Let me have the code-reviewer agent review this implementation.\"\\n<function call to code-reviewer agent>\\n</example>"
+description: "Use this agent when a logical chunk of code has been implemented and needs professional review. This agent should be called automatically after code implementation is complete to ensure quality, adherence to project standards, and best practices."
 model: sonnet
 color: orange
 memory: project
